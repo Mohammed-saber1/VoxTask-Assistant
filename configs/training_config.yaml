@@ -1,0 +1,21 @@
+# Training Configuration
+# ----------------------
+# Placeholder for fine-tuning parameters (LoRA, full fine-tune).
+
+training:
+  batch_size: 8
+  learning_rate: 2.0e-5
+  epochs: 3
+  warmup_steps: 100
+  weight_decay: 0.01
+  gradient_accumulation_steps: 4
+
+  # LoRA-specific parameters
+  lora:
+    enabled: false
+    rank: 16
+    alpha: 32
+    dropout: 0.05
+    target_modules:
+      - "q_proj"
+      - "v_proj"
